@@ -4,46 +4,58 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>WARMINDO MAS BAKUL — Auto Warung</title>
 <style>
-:root{--cream:#fff0ce;--wood:#8c4c2c;--red:#b92732;--dark:#202735}
+:root{--gold:#e8c46a;--maroon:#5a0f1c;--black:#0f0b0c}
 *{box-sizing:border-box}body{margin:0;background:#151b26;color:#fff;font:14px system-ui,Arial}
-header{padding:13px 18px;background:#8f1d29;display:flex;justify-content:space-between;align-items:center;font-weight:900;letter-spacing:.5px}
-.live{background:#ff344d;border-radius:20px;padding:5px 12px}
+header{padding:13px 18px;background:#8f1d29;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900}
+.live{background:#ff344d;border-radius:20px;padding:5px 12px;font-size:12px}
 main{max-width:1500px;margin:auto;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:12px}
-#game{height:min(74vh,720px);min-height:570px;position:relative;overflow:hidden;border:5px solid #e6c58d;border-radius:14px;background:linear-gradient(#9bd1e2 0 28%,#91b86f 28% 100%)}
-.sun{position:absolute;right:7%;top:5%;font-size:35px}.warung{position:absolute;left:29%;top:7%;width:43%;height:43%;background:#e9c99a;border:7px solid #714027;box-shadow:0 8px #4c2a1b}
-.roof{height:27%;background:repeating-linear-gradient(90deg,#bd2934 0 28px,#f5dcae 28px 56px);border-bottom:5px solid #6b351f}
-.sign{text-align:center;background:#fff1cb;color:#98232b;font-weight:1000;font-size:clamp(12px,2vw,22px);padding:4px}
-.counter{position:absolute;left:8%;right:8%;bottom:7%;height:27%;background:#a96a3e;border:5px solid #63391f}
-.kitchen{position:absolute;left:3%;top:53%;width:26%;height:23%;background:#e6a94c;border:5px solid #71431e;border-radius:9px;color:#38220f;text-align:center;font-weight:900;padding:9px}
-.stove{font-size:32px;animation:flame .7s infinite alternate}.steam{animation:steam 1.3s infinite}
-@keyframes flame{to{transform:scale(1.12);filter:brightness(1.4)}}@keyframes steam{to{opacity:.25;transform:translateY(-7px)}}
-.serving{position:absolute;left:34%;top:56%;width:28%;height:15%;background:#bd8954;border:5px solid #70401f;border-radius:8px;color:#321e12;text-align:center;padding:9px;font-weight:900}
-.tables{position:absolute;right:3%;top:53%;width:29%;height:24%;background:#c28b55;border:5px solid #70401f;border-radius:9px;color:#321e12;text-align:center;padding:8px;font-weight:900}
-.tabletop{font-size:27px;animation:bob 1.2s infinite alternate}@keyframes bob{to{transform:translateY(-3px)}}
-.road{position:absolute;bottom:0;left:0;right:0;height:19%;background:#817d76;border-top:7px solid #d8c8a5}
-.actor{position:absolute;z-index:4;transform:translate(-50%,-50%);font-size:26px;text-align:center;transition:left 1.1s linear,top 1.1s linear;filter:drop-shadow(1px 2px 1px #333)}
+#game{position:relative;display:grid;gap:10px;padding:10px;min-height:600px;align-content:stretch;
+ grid-template-columns:1fr 1fr 1.3fr;grid-template-rows:auto 1fr 1fr auto;
+ grid-template-areas:"warung warung vip" "kitchen serving vip" "tables tables vip" "road road road";
+ border:5px solid #e6c58d;border-radius:14px;background:linear-gradient(#9bd1e2 0 24%,#91b86f 24% 100%)}
+.zone{border:5px solid #70401f;border-radius:9px;padding:8px;text-align:center;font-weight:900;color:#321e12;min-width:0}
+.warung{grid-area:warung;background:#fff1cb;border-color:#714027;color:#98232b;font-size:20px;padding:0 0 10px}
+.roof{height:34px;margin-bottom:8px;background:repeating-linear-gradient(90deg,#bd2934 0 28px,#f5dcae 28px 56px)}
+.kitchen{grid-area:kitchen;background:#e6a94c}.serving{grid-area:serving;background:#bd8954}
+.tables{grid-area:tables;background:#c28b55}
+.vip-lounge{grid-area:vip;color:var(--gold);border:4px double var(--gold);border-radius:14px;
+ background:radial-gradient(ellipse at top,#8a1a2e 0,var(--maroon) 40%,var(--black) 100%);box-shadow:0 0 18px #e8c46a66}
+.vip-lounge h2{margin:6px 0 2px;font:900 18px Georgia,serif;letter-spacing:2px}
+.vip-lounge small{color:#f3e2bd}
+.vip-lounge .seats{margin-top:14px}
+.vip-lounge .actor{background:#1a1214;border:2px solid var(--gold);border-bottom:8px solid #7d1526;border-radius:12px;padding:8px 6px;min-width:88px}
+.vip-lounge .actor b{background:var(--gold);border-color:#8a6516;color:#1b1204}
+.road{grid-area:road;background:#817d76;border-color:#d8c8a5;color:#fff;min-height:120px}
+.stove{font-size:32px;animation:flame .7s infinite alternate}@keyframes flame{to{transform:scale(1.12);filter:brightness(1.4)}}
+.seats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.actor{font-size:24px;text-align:center;line-height:1.2}
 .actor b{display:block;background:#fff;color:#242424;border:2px solid #333;border-radius:5px;padding:1px 4px;font-size:9px;max-width:100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.actor.staff b{background:#ffe4a5}.actor.vip b{background:#ffe18a;border-color:#a56c00}
-.bubble{position:absolute;z-index:10;top:9px;left:50%;transform:translateX(-50%);background:#202735eF;padding:8px 13px;border-radius:18px;display:none;font-weight:800}
+.actor.staff b{background:#ffe4a5}
+.bubble{position:absolute;z-index:10;top:12px;left:50%;transform:translateX(-50%);background:#202735ef;padding:8px 13px;border-radius:18px;display:none;font-weight:800;white-space:nowrap;max-width:95%;overflow:hidden}
 .sidebar{display:flex;flex-direction:column;gap:10px}.panel{background:#252d3b;border:1px solid #414c5d;border-radius:12px;padding:12px}.panel h3{margin:0 0 9px;color:#ffe2a6}
-.stat{display:flex;justify-content:space-between;margin:6px 0;color:#dce2eb}.feed{height:130px;overflow:auto;font-size:12px}.feed div{padding:4px 0;border-bottom:1px solid #414957}
-.menuitem{display:flex;justify-content:space-between;font-size:12px;padding:4px 0;border-bottom:1px solid #414957}
+.stat,.menuitem{display:flex;justify-content:space-between;margin:6px 0;color:#dce2eb}.menuitem{font-size:12px;border-bottom:1px solid #414957;padding-bottom:4px}
+.feed{height:130px;overflow:auto;font-size:12px}.feed div{padding:4px 0;border-bottom:1px solid #414957}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}.controls input,.controls select{grid-column:1/-1;width:100%}
 button,input,select{font:inherit;border:0;border-radius:7px;padding:9px}button{background:#e6a33e;color:#291b0d;font-weight:800;cursor:pointer}button.alt{background:#46566b;color:white}
 .status{font-size:12px;color:#bfcada;margin-top:7px}
 footer{text-align:center;padding:10px;color:#aeb8c6;font-size:11px}
-@media(max-width:850px){main{grid-template-columns:1fr}#game{height:650px}.sidebar{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+@media(max-width:600px){#game{grid-template-columns:1fr 1fr;grid-template-rows:auto;
+ grid-template-areas:"warung warung" "vip vip" "kitchen serving" "tables tables" "road road"}
+ .vip-lounge{min-height:190px}.tables{min-height:120px}}
 </style>
 </head>
 <body>
 <header><div>🍜 WARMINDO MAS BAKUL</div><div class="live">● SIMULASI OTOMATIS</div></header>
 <main>
 <section id="game">
- <div class="sun">☀️</div><div class="warung"><div class="roof"></div><div class="sign">WARMINDO MAS BAKUL</div><div class="counter"></div></div>
- <div class="kitchen">🍳 DAPUR <div class="stove">🔥</div><small id="cookCount">Koki menunggu pesanan</small><div class="steam">♨️ ♨️</div></div>
- <div class="serving">🍜 TEMPAT PENYAJIAN<br><small id="readyCount">Belum ada makanan</small></div>
- <div class="tables">🪑 MEJA MAKAN<div class="tabletop">🍽️ 🍽️</div><small id="eatingCount">Meja siap</small></div>
- <div class="road"></div><div class="bubble" id="bubble"></div>
+ <div class="zone warung"><div class="roof"></div>WARMINDO MAS BAKUL</div>
+ <div class="zone vip-lounge"><h2>👑 VIP PRIVATE LOUNGE</h2><small>Khusus pemberi gift</small><div class="seats" id="vipSeats"></div></div>
+ <div class="zone kitchen">🍳 DAPUR<div class="stove">🔥</div><small id="cookCount">Koki menunggu pesanan</small><div class="seats"><div class="actor staff">👨‍🍳<b>Koki Ujang</b></div></div></div>
+ <div class="zone serving">🍜 PENYAJIAN<br><small id="readyCount">Belum ada makanan</small><div class="seats" id="servingStaff"></div></div>
+ <div class="zone tables">🪑 MEJA REGULER<br><small id="eatingCount">Meja siap</small><div class="seats" id="tableSeats"></div></div>
+ <div class="zone road">ANTREAN REGULER<div class="seats" id="queueSeats"></div></div>
+ <div class="bubble" id="bubble"></div>
 </section>
 <aside class="sidebar">
  <div class="panel"><h3>📊 Statistik Warung</h3>
@@ -62,9 +74,9 @@ footer{text-align:center;padding:10px;color:#aeb8c6;font-size:11px}
 </main><footer>WARMINDO MAS BAKUL • Koki dan pelayan bekerja otomatis • Prototype</footer>
 <script>
 const API_URL="https://warmindo-mas-bakul-api.frianalwi123.workers.dev";
-let state={players:[],orders:[],menu:[],events:[]},busy=false,doneCount=0,lastStages={};
+let state={players:[],orders:[],menu:[]},busy=false,lastStages={};
 const $=id=>document.getElementById(id);
-async function api(action,data={}) {
+async function api(action,data={}){
  const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action,data})});
  const j=await r.json();if(!j.ok)throw new Error(j.error||"API error");return j.data;
 }
@@ -72,52 +84,52 @@ function log(t){const el=$("feed"),d=document.createElement("div");d.textContent
 function say(t){const b=$("bubble");b.textContent=t;b.style.display="block";clearTimeout(window.bubbleTimer);window.bubbleTimer=setTimeout(()=>b.style.display="none",2300);log(t)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 async function refresh(){
- try{state=await api("init");render();$("connection").textContent="● Terhubung ke server";
- }catch(e){$("connection").textContent="● Koneksi: "+e.message;log("Koneksi: "+e.message)}
+ try{state=await api("init");render();$("connection").textContent="● Terhubung ke server"}
+ catch(e){$("connection").textContent="● Koneksi: "+e.message;log("Koneksi: "+e.message)}
 }
 async function tick(){
  if(busy)return;busy=true;
- try{state=await api("tick");render();$("connection").textContent="● Simulasi berjalan";
- }catch(e){$("connection").textContent="● Simulasi: "+e.message}
+ try{state=await api("tick");render();$("connection").textContent="● Simulasi berjalan"}
+ catch(e){$("connection").textContent="● Simulasi: "+e.message}
  finally{busy=false}
 }
+const actor=(name,emoji,cls="")=>`<div class="actor ${cls}">${emoji}<b>${esc(name)}</b></div>`;
+function seats(list,max,draw){return list.slice(0,max).map(draw).join("")+(list.length>max?`<div class="actor">➕<b>${list.length-max} lagi</b></div>`:"")}
 function render(){
- const players=state.players||[],orders=state.orders||[];
- $("count").textContent=players.filter(p=>p.status!=="left").length;
- $("orders").textContent=orders.length;
- $("vips").textContent=players.filter(p=>p.lane==="vip").length;
- $("done").textContent=doneCount;
- $("cookCount").textContent=orders.filter(o=>["queued","cooking"].includes(o.status)).length+" pesanan di dapur";
- $("readyCount").textContent=orders.filter(o=>["ready","serving"].includes(o.status)).length+" makanan siap/diantar";
- $("eatingCount").textContent=orders.filter(o=>o.status==="eating").length+" pelanggan makan";
+ const players=(state.players||[]).filter(p=>p.status!=="left"),orders=state.orders||[];
+ const ordersOf=p=>orders.filter(o=>o.player_id===p.player_id);
+ const eating=p=>ordersOf(p).some(o=>o.status==="eating");
+ const icon=p=>eating(p)?"🍜":ordersOf(p).length?"⏳":"";
+ const vips=players.filter(p=>p.lane==="vip"),regular=players.filter(p=>p.lane!=="vip");
+ $("count").textContent=players.length;$("orders").textContent=orders.length;
+ $("vips").textContent=vips.length;$("done").textContent=state.doneCount||0;
+ const n=(...s)=>orders.filter(o=>s.includes(o.status)).length;
+ $("cookCount").textContent=n("queued","cooking")+" pesanan di dapur";
+ $("readyCount").textContent=n("ready","serving")+" makanan siap/diantar";
+ $("eatingCount").textContent=n("eating")+" pesanan sedang dimakan";
  $("menu").innerHTML=(state.menu||[]).map(m=>`<div class="menuitem"><span>${esc(m.menu_name)}</span><b>Rp${Number(m.price).toLocaleString("id-ID")}</b></div>`).join("");
- document.querySelectorAll(".actor").forEach(x=>x.remove());
- // NPC/customer positions reflect their order stage; staff characters animate between stations.
- const active=players.filter(p=>p.status!=="left");
- active.slice(0,36).forEach((p,i)=>{
-   const order=orders.find(o=>String(o.username)===String(p.username));
-   let x=10+(i%7)*11,y=84-Math.floor(i/7)*10;
-   if(order&&["cooking","queued"].includes(order.status)){x=19+(i%3)*5;y=57;}
-   else if(order&&["ready","serving"].includes(order.status)){x=48;y=70;}
-   else if(order&&order.status==="eating"){x=82-(i%3)*8;y=59;}
-   drawActor(p.username,p.lane==="vip"?"👑🧍":"🧍",x,y,p.lane==="vip"?"vip":"");
- });
- drawActor("Koki Ujang","👨‍🍳",24,48,"staff");
- drawActor("Mbak Sari","🧑‍🍳",63,68,"staff");
- const nowStages={};orders.forEach(o=>{nowStages[o.order_id]=o.status;if(lastStages[o.order_id]!==o.status){
-   const msgs={queued:"Pesanan "+o.username+" masuk antrean dapur",cooking:"Koki memasak "+o.menu_name,ready:o.menu_name+" selesai dimasak",serving:"Pelayan mengantar pesanan "+o.username,eating:o.username+" mulai makan",done:o.username+" selesai makan"};
-   if(msgs[o.status])log(msgs[o.status]);if(o.status==="done")doneCount++;
+ // VIP selalu di lounge; reguler hanya di antrean atau meja reguler.
+ $("vipSeats").innerHTML=seats(vips,12,p=>actor("@"+p.username,"👑🧍"+icon(p)));
+ $("tableSeats").innerHTML=seats(regular.filter(eating),12,p=>actor("@"+p.username,"🧍🍜"));
+ $("queueSeats").innerHTML=seats(regular.filter(p=>!eating(p)),24,p=>actor("@"+p.username,"🧍"+icon(p)));
+ // Mbak Sari pindah ke area pelanggan yang sedang diantar.
+ const antar=orders.find(o=>o.status==="serving");
+ const zona=!antar?"servingStaff":vips.some(p=>p.player_id===antar.player_id)?"vipSeats":"tableSeats";
+ document.querySelectorAll(".waiter").forEach(x=>x.remove());
+ $(zona).insertAdjacentHTML("beforeend",actor("Mbak Sari","🧑‍🍳","staff waiter"));
+ const now={};orders.forEach(o=>{now[o.order_id]=o.status;if(lastStages[o.order_id]!==o.status){
+  const msg={queued:"Pesanan "+o.username+" masuk antrean dapur",cooking:"Koki memasak "+o.menu_name,ready:o.menu_name+" selesai dimasak",serving:"Pelayan mengantar pesanan "+o.username,eating:o.username+" mulai makan"}[o.status];
+  if(msg)log(msg);
  }});
- lastStages=nowStages;
+ lastStages=now;
 }
-function drawActor(name,emoji,x,y,cls){const el=document.createElement("div");el.className="actor "+cls;el.style.left=x+"%";el.style.top=y+"%";el.innerHTML=emoji+"<b>"+esc("@"+name)+"</b>";$("game").appendChild(el)}
 async function sendCommand(){
  const username=$("username").value.trim(),command=$("command").value;
  try{if(command==="JOIN")await api("join",{username});else await api("command",{username,command});say("@"+username+" : "+command);await refresh()}
  catch(e){say(e.message)}
 }
-async function sendGift(){const username=$("username").value.trim();try{await api("gift",{username,giftName:"Gift test",count:1});say("👑 @"+username+" masuk jalur VIP");await refresh()}catch(e){say(e.message)}}
+async function sendGift(){const username=$("username").value.trim();try{await api("gift",{username,giftName:"Gift test",count:1});say("👑 @"+username+" masuk VIP Lounge");await refresh()}catch(e){say(e.message)}}
 function randomEvent(){const a=["Warung mendadak ramai!","Hujan turun di depan warung!","Koki Ujang semakin sibuk!","Ada pelanggan memesan menu spesial!"];say("⚡ "+a[Math.floor(Math.random()*a.length)])}
-refresh();setInterval(tick,3000);setInterval(refresh,12000);
+render();refresh();setInterval(tick,3000);
 </script>
 </body></html>
